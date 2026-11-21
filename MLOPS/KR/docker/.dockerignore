@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.git
+.venv
+venv
+*.ipynb
+.ipynb_checkpoints
+README.md

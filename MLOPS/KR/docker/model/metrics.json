@@ -1,0 +1,37 @@
+{
+  "dataset": "Kaggle Loan Approval Prediction Dataset (architsharma01)",
+  "data_md5": "3d8ecb6acc324137fe4affc13655564f",
+  "target": "loan_status == Approved",
+  "model": "GradientBoosting",
+  "best_params": {
+    "model__learning_rate": 0.05,
+    "model__max_depth": 2,
+    "model__n_estimators": 200
+  },
+  "cv_f1": 0.9998,
+  "test_metrics": {
+    "roc_auc": 1.0,
+    "accuracy": 0.9988,
+    "f1": 0.9991
+  },
+  "features_in": [
+    "no_of_dependents",
+    "income_annum",
+    "loan_amount",
+    "loan_term",
+    "cibil_score",
+    "residential_assets_value",
+    "commercial_assets_value",
+    "luxury_assets_value",
+    "bank_asset_value",
+    "education",
+    "self_employed"
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0"
+  }
+}
