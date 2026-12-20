@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+# артефакты MLflow (локальный трекинг; в команде — общий MLflow server)
+mlflow.db
+mlartifacts/
+# логи сервиса
+logs/

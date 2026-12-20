@@ -1,0 +1,12 @@
+config,algorithm,threshold,f1,roc_auc,precision,recall,pr_auc,f1_at_0.5,time_sec
+RF_hw1_no_resampling_balanced,RandomForest,0.4945,0.6422,0.8491,0.5408,0.7906,0.6586,0.6415,3.7
+RF_hw1_aug0.5,RandomForest,0.5122,0.6419,0.847,0.5367,0.7987,0.6503,0.6374,2.4
+RF_hw1_tuned,RandomForest,0.4968,0.6415,0.848,0.5354,0.8,0.6581,0.6399,2.5
+RF_default,RandomForest,0.5076,0.6413,0.8478,0.5407,0.7879,0.6573,0.6389,2.9
+RF_deeper,RandomForest,0.4998,0.6398,0.8446,0.5444,0.7758,0.6508,0.6394,4.9
+RF_hw1_aug1.5,RandomForest,0.5272,0.6393,0.8475,0.5541,0.7556,0.6566,0.6346,3.1
+LogReg_C1,LogReg,0.573,0.6369,0.8447,0.5509,0.7549,0.6504,0.6259,0.3
+GB_hw1_tuned,GradBoosting,0.5716,0.6359,0.8426,0.5677,0.7226,0.6498,0.6332,2.6
+LogReg_C0.0013_hw1,LogReg,0.5101,0.6357,0.8402,0.5344,0.7845,0.6463,0.633,0.3
+LogReg_no_resampling,LogReg,0.3698,0.6356,0.8465,0.5828,0.699,0.6577,0.5945,0.3
+GB_default,GradBoosting,0.4405,0.6193,0.831,0.5121,0.7832,0.6236,0.6174,1.5

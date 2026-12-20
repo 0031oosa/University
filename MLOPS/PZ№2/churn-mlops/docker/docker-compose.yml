@@ -1,0 +1,56 @@
+# Полный стенд: сервис модели + MLflow + Prometheus + Grafana.
+# Запуск из корня проекта:  docker compose -f docker/docker-compose.yml up -d --build
+#   API:        http://localhost:8000/docs
+#   MLflow UI:  http://localhost:5000
+#   Prometheus: http://localhost:9090  (вкладка Alerts — правила из monitoring/alert_rules.yml)
+#   Grafana:    http://localhost:3000  (admin / admin, дашборд Churn -> "Churn service: SLO и дрейф")
+name: churn-mlops
+
+services:
+  churn-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: churn-service:1
+    ports: ["8000:8000"]
+    environment:
+      MODEL_SOURCE: file          # registry — брать champion из MLflow (нужен MLFLOW_TRACKING_URI)
+      LOG_DIR: /app/logs
+    volumes:
+      - ../logs:/app/logs         # журналы запросов, предсказаний и обратной связи
+    restart: unless-stopped
+
+  drift-job:                      # пересчёт дрейфа раз в 15 минут (обновляет gauge'и для Prometheus)
+    image: churn-service:1
+    command: ["python", "-m", "service.drift_job", "--url", "http://churn-api:8000", "--every", "900"]
+    depends_on: [churn-api]
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.2
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/mlartifacts
+    ports: ["5000:5000"]
+    volumes:
+      - ../mlflow.db:/mlflow/mlflow.db
+      - ../mlartifacts:/mlflow/mlartifacts
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ../monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../monitoring/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+    ports: ["9090:9090"]
+    depends_on: [churn-api]
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]

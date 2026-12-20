@@ -1,0 +1,35 @@
+{
+  "n_window": 702,
+  "model_version": "1",
+  "status": "ok",
+  "reasons": [],
+  "warnings": [],
+  "pred_positive_rate": 0.3647,
+  "reference_pred_positive_rate": 0.39512108262108264,
+  "proba_mean": 0.4002,
+  "feedback_quality": {
+    "n": 0
+  },
+  "psi": {
+    "TotalCharges": 0.0223,
+    "MonthlyCharges": 0.0084,
+    "gender": 0.0064,
+    "tenure": 0.0061,
+    "PaymentMethod": 0.0053,
+    "PaperlessBilling": 0.0043,
+    "tenure_group": 0.002,
+    "Partner": 0.0017,
+    "MultipleLines": 0.0016,
+    "OnlineBackup": 0.0008,
+    "StreamingTV": 0.0006,
+    "StreamingMovies": 0.0005,
+    "TechSupport": 0.0004,
+    "SeniorCitizen": 0.0004,
+    "OnlineSecurity": 0.0002,
+    "InternetService": 0.0001,
+    "DeviceProtection": 0.0001,
+    "PhoneService": 0.0001,
+    "Contract": 0.0001,
+    "Dependents": 0.0
+  }
+}

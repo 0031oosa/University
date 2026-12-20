@@ -1,0 +1,50 @@
+{
+  "model_type": "RandomForest",
+  "params": {
+    "type": "RandomForest",
+    "n_estimators": 240,
+    "max_depth": 10,
+    "min_samples_leaf": 13,
+    "max_features": "sqrt",
+    "random_state": 42
+  },
+  "resampling": {
+    "enabled": true,
+    "aug_ratio": 1.0,
+    "aug_noise": 0.05
+  },
+  "threshold": 0.5519,
+  "cv_metrics": {
+    "f1": 0.6413,
+    "roc_auc": 0.8461,
+    "precision": 0.5671,
+    "recall": 0.7378,
+    "pr_auc": 0.6548
+  },
+  "train_rows": 6318,
+  "train_md5": "49d29e65caf14b37684f15cc58da193d",
+  "trained_at": "2026-12-20T09:59:29+00:00",
+  "features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "mlflow_run_id": "b2c989cb84c1475b9362e0e0be66ab9b",
+  "model_version": "5"
+}

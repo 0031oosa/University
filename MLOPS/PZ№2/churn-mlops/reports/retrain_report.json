@@ -1,0 +1,39 @@
+{
+  "started_at": "2026-12-20T09:59:22+00:00",
+  "feedback_total": 702,
+  "feedback_added": 702,
+  "triggers": [
+    "мониторинг: дрейф 6 признаков (PSI > 0.2): ['tenure', 'tenure_group', 'TotalCharges', 'MonthlyCharges', 'PaymentMethod', 'Contract']",
+    "мониторинг: доля прогнозов 'уйдёт' 56.8% vs эталон 39.5%",
+    "накоплено 702 новых размеченных примеров (порог 200)"
+  ],
+  "comparison_set": {
+    "rows": 703,
+    "description": "тест ДЗ1 без клиентов из обратной связи"
+  },
+  "champion": {
+    "version": "1",
+    "threshold": 0.4968,
+    "f1": 0.6099,
+    "roc_auc": 0.8431,
+    "precision": 0.5094,
+    "recall": 0.7598,
+    "pr_auc": 0.6546
+  },
+  "challenger": {
+    "version": "5",
+    "threshold": 0.5519,
+    "f1": 0.6247,
+    "roc_auc": 0.8458,
+    "precision": 0.5513,
+    "recall": 0.7207,
+    "pr_auc": 0.647
+  },
+  "rule": "F1 >= champion + 0.0 и падение ROC-AUC <= 0.01",
+  "decision": "promoted: v1 -> v5",
+  "service_reload": {
+    "previous_version": "1",
+    "model_version": "5"
+  },
+  "finished_at": "2026-12-20T09:59:42+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "phase1_normal": {
+    "customers": 702,
+    "http_statuses": {
+      "200": 236,
+      "422": 6
+    },
+    "drift_status": "ok"
+  },
+  "phase1_feedback_quality": {
+    "n": 702,
+    "f1": 0.637,
+    "precision": 0.5586,
+    "recall": 0.7409
+  },
+  "phase2_drift": {
+    "customers": 703,
+    "http_statuses": {
+      "200": 248,
+      "422": 7
+    },
+    "drift_status": "retrain",
+    "reasons": [
+      "дрейф 6 признаков (PSI > 0.2): ['tenure', 'tenure_group', 'TotalCharges', 'MonthlyCharges', 'PaymentMethod', 'Contract']",
+      "доля прогнозов 'уйдёт' 56.8% vs эталон 39.5%"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "n_window": 706,
+  "model_version": "1",
+  "status": "retrain",
+  "reasons": [
+    "дрейф 6 признаков (PSI > 0.2): ['tenure', 'tenure_group', 'TotalCharges', 'MonthlyCharges', 'PaymentMethod', 'Contract']",
+    "доля прогнозов 'уйдёт' 56.8% vs эталон 39.5%"
+  ],
+  "warnings": [],
+  "pred_positive_rate": 0.568,
+  "reference_pred_positive_rate": 0.39512108262108264,
+  "proba_mean": 0.5541,
+  "feedback_quality": {
+    "n": 3
+  },
+  "psi": {
+    "tenure": 3.1302,
+    "tenure_group": 2.7828,
+    "TotalCharges": 1.4877,
+    "MonthlyCharges": 1.1913,
+    "PaymentMethod": 0.2849,
+    "Contract": 0.2296,
+    "PhoneService": 0.0064,
+    "PaperlessBilling": 0.004,
+    "OnlineBackup": 0.0016,
+    "Dependents": 0.0013,
+    "TechSupport": 0.001,
+    "InternetService": 0.001,
+    "DeviceProtection": 0.0008,
+    "SeniorCitizen": 0.0008,
+    "gender": 0.0001,
+    "OnlineSecurity": 0.0001,
+    "MultipleLines": 0.0,
+    "Partner": 0.0,
+    "StreamingMovies": 0.0,
+    "StreamingTV": 0.0
+  }
+}

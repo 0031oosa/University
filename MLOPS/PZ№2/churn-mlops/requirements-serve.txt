@@ -1,0 +1,10 @@
+# минимальный набор для Docker-образа сервиса (без DVC и UI MLflow)
+pandas>=3.0,<3.2
+numpy>=2.2,<2.6          # 2.5.x требует Python 3.12+, на 3.11 встанет 2.3.x
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+joblib==1.6.0
+pyyaml>=6.0
+fastapi==0.168.3
+uvicorn>=0.30
+prometheus-client>=0.20

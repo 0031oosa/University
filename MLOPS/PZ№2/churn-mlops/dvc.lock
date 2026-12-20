@@ -1,0 +1,179 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m churn.prepare
+    deps:
+    - path: data/feedback/feedback.csv
+      hash: md5
+      md5: 56700858d445ccb9045a7f8456b80e8a
+      size: 118222
+    - path: data/raw/telco_churn.csv
+      hash: md5
+      md5: 3b0bfab28a8101b4e4fdd08025a5c235
+      size: 970457
+    - path: src/churn/features.py
+      hash: md5
+      md5: bccab7fb438e320a6186849bd6788efa
+      size: 5065
+    - path: src/churn/prepare.py
+      hash: md5
+      md5: db3409d4ff1e8afd3c62c543c44dc010
+      size: 2674
+    params:
+      params.yaml:
+        data:
+          raw_path: data/raw/telco_churn.csv
+          feedback_path: data/feedback/feedback.csv
+          test_size: 0.2
+          random_state: 42
+        features:
+          numeric:
+          - tenure
+          - MonthlyCharges
+          - TotalCharges
+          tenure_bins:
+          - -1
+          - 12
+          - 24
+          - 48
+          - 72
+          tenure_labels:
+          - 0-12
+          - 13-24
+          - 25-48
+          - 49-72
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 270bf22ff2e78ecaa52d80407cbb2ef2
+      size: 96669
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 49d29e65caf14b37684f15cc58da193d
+      size: 871197
+    - path: reports/data_stats.json
+      hash: md5
+      md5: 7577203ecbbb9b5a1d94f4ca14716603
+      size: 224
+  train:
+    cmd: python -m churn.train
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 49d29e65caf14b37684f15cc58da193d
+      size: 871197
+    - path: src/churn/drift.py
+      hash: md5
+      md5: 8f21a849d8155f2d13434d2ff8a53e8f
+      size: 4543
+    - path: src/churn/features.py
+      hash: md5
+      md5: bccab7fb438e320a6186849bd6788efa
+      size: 5065
+    - path: src/churn/metrics.py
+      hash: md5
+      md5: 9385aa6cba8ea65bdc3ac0a41537d42b
+      size: 1685
+    - path: src/churn/train.py
+      hash: md5
+      md5: 96354bd07173855d59b217b6c3a188a7
+      size: 4707
+    params:
+      params.yaml:
+        data.random_state: 42
+        features:
+          numeric:
+          - tenure
+          - MonthlyCharges
+          - TotalCharges
+          tenure_bins:
+          - -1
+          - 12
+          - 24
+          - 48
+          - 72
+          tenure_labels:
+          - 0-12
+          - 13-24
+          - 25-48
+          - 49-72
+        model:
+          type: RandomForest
+          n_estimators: 240
+          max_depth: 10
+          min_samples_leaf: 13
+          max_features: sqrt
+          random_state: 42
+        resampling:
+          enabled: true
+          aug_ratio: 1.0
+          aug_noise: 0.05
+        train.cv_folds: 5
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 7a54fd7d625b1c9c2d3a004b8993c040
+      size: 6060014
+    - path: models/model_meta.json
+      hash: md5
+      md5: 5a06d1bf086fdcb97d119f8607b00397
+      size: 1042
+    - path: models/reference_profile.json
+      hash: md5
+      md5: 9ce9936b889beec1481b807c20a6bbd3
+      size: 3896
+    - path: reports/cv_metrics.json
+      hash: md5
+      md5: 704464640e4fdac43f7dd48e42e6641a
+      size: 102
+  evaluate:
+    cmd: python -m churn.evaluate
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 270bf22ff2e78ecaa52d80407cbb2ef2
+      size: 96669
+    - path: models/model.joblib
+      hash: md5
+      md5: 7a54fd7d625b1c9c2d3a004b8993c040
+      size: 6060014
+    - path: models/model_meta.json
+      hash: md5
+      md5: 5a06d1bf086fdcb97d119f8607b00397
+      size: 1042
+    - path: references/hw1/model_card.json
+      hash: md5
+      md5: 88c9eaadf6d519bb7bc9f789745162ea
+      size: 1861
+    - path: src/churn/evaluate.py
+      hash: md5
+      md5: 8a0ce9704d61b641a4ce154a83c66846
+      size: 3793
+    params:
+      params.yaml:
+        train.bootstrap_iters: 1000
+    outs:
+    - path: reports/figures/test_evaluation.png
+      hash: md5
+      md5: f90428b7a14b35df2f819cbd20c12ba9
+      size: 45748
+    - path: reports/hw1_comparison.json
+      hash: md5
+      md5: 82f1d39447e4aed05bcdc761d312d62b
+      size: 321
+    - path: reports/metrics.json
+      hash: md5
+      md5: f6b22d6e55110e17f0f1baf8c59ae956
+      size: 610
+    - path: reports/plots/confusion.csv
+      hash: md5
+      md5: 682b29abc9aa20fab5bebb2e6feb922d
+      size: 2829
+    - path: reports/plots/pr.csv
+      hash: md5
+      md5: 7d3b79ca10f5e9ed319fa6f8b08606a3
+      size: 25855
+    - path: reports/plots/roc.csv
+      hash: md5
+      md5: 70350973f2252c72b31b7c7b11627a2f
+      size: 7342

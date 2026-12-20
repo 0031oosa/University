@@ -1,0 +1,72 @@
+{
+  "task": "бинарная классификация оттока клиентов (Churn)",
+  "data_source": "Kaggle: blastchar/telco-customer-churn",
+  "data_url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+  "data_md5": "3b0bfab28a8101b4e4fdd08025a5c235",
+  "rows_after_cleaning": 7021,
+  "features": {
+    "numeric": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "categorical": [
+      "gender",
+      "SeniorCitizen",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod",
+      "tenure_group"
+    ]
+  },
+  "split": {
+    "test_size": 0.2,
+    "stratify": "Churn",
+    "cv_folds": 5,
+    "random_state": 42
+  },
+  "preprocessing": "StandardScaler, OneHotEncoder, аугментация минорного класса шумом, RandomUnderSampler 1:1",
+  "model": "RandomForest",
+  "hyperparameters": {
+    "RandomForest": {
+      "aug__kw_args": {
+        "ratio": 1.0
+      },
+      "model__max_depth": 10,
+      "model__max_features": "sqrt",
+      "model__min_samples_leaf": 13,
+      "model__n_estimators": 240
+    }
+  },
+  "metric": "F1 (класс 1)",
+  "threshold": 0.4968,
+  "cv_metrics": {
+    "F1": 0.64,
+    "ROC-AUC": 0.848,
+    "Precision": 0.536,
+    "Recall": 0.795
+  },
+  "test_metrics": {
+    "F1": 0.6235,
+    "ROC-AUC": 0.8401,
+    "Precision": 0.5335,
+    "Recall": 0.75
+  },
+  "versions": {
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "pandas": "3.1.0"
+  }
+}

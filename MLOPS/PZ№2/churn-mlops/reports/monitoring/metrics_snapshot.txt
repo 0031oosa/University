@@ -1,0 +1,12 @@
+churn_http_requests_total{method="GET",path="/health",status="200"} 8.0
+churn_http_requests_total{method="POST",path="/predict",status="200"} 484.0
+churn_http_requests_total{method="POST",path="/predict",status="422"} 13.0
+churn_http_requests_total{method="GET",path="/monitoring/drift",status="200"} 3.0
+churn_http_requests_total{method="POST",path="/feedback",status="200"} 8.0
+churn_predictions_total{label="churn"} 655.0
+churn_predictions_total{label="stay"} 750.0
+churn_model_info{model_type="RandomForest",source="file",version="1"} 1.0
+churn_feature_psi{feature="tenure"} 3.1302472442031215
+churn_feature_psi{feature="Contract"} 0.22964356046134754
+churn_predicted_positive_rate 0.5679886685552408
+churn_drift_status 2.0

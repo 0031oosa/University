@@ -1,0 +1,12 @@
+.git
+.dvc/cache
+.dvc/tmp
+data
+logs
+mlartifacts
+mlflow.db
+references
+reports
+tests
+**/__pycache__
+**/*.egg-info

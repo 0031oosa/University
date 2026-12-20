@@ -1,0 +1,43 @@
+groups:
+  - name: churn-service-slo
+    rules:
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, sum by (le) (rate(churn_http_request_duration_seconds_bucket{path="/predict"}[5m]))) > 0.3
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 задержки /predict > 300 мс"
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(churn_http_requests_total{status=~"5.."}[5m]))
+            / sum(rate(churn_http_requests_total[5m])) > 0.01
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "Доля ошибок 5xx > 1%"
+      - alert: HighClientErrorRate
+        expr: |
+          sum(rate(churn_http_requests_total{path="/predict",status=~"4.."}[15m]))
+            / sum(rate(churn_http_requests_total{path="/predict"}[15m])) > 0.05
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "Более 5% невалидных запросов: изменился формат данных у клиента API?"
+      - alert: ServiceDown
+        expr: up{job="churn-service"} == 0
+        for: 1m
+        labels: {severity: critical}
+  - name: churn-model-quality
+    rules:
+      - alert: FeatureDrift
+        expr: max(churn_feature_psi) > 0.2
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "PSI признака {{ $labels.feature }} > 0.2"
+      - alert: RetrainRequired
+        expr: churn_drift_status == 2
+        for: 30m
+        labels: {severity: critical}
+        annotations:
+          summary: "Сработало условие переобучения (см. /monitoring/drift)"

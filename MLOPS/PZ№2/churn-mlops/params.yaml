@@ -1,0 +1,52 @@
+# Все параметры пайплайна в одном месте. DVC отслеживает их изменения
+# и перезапускает только затронутые стадии.
+
+data:
+  raw_path: data/raw/telco_churn.csv
+  feedback_path: data/feedback/feedback.csv   # размеченные данные из продакшена (обратная связь)
+  test_size: 0.2
+  random_state: 42
+
+features:
+  numeric: [tenure, MonthlyCharges, TotalCharges]
+  tenure_bins: [-1, 12, 24, 48, 72]
+  tenure_labels: ["0-12", "13-24", "25-48", "49-72"]
+
+resampling:          # аугментация минорного класса + андерсэмплинг 1:1 (как в ДЗ1)
+  enabled: true
+  aug_ratio: 1.0
+  aug_noise: 0.05
+
+model:               # гиперпараметры, найденные RandomizedSearchCV в ДЗ1
+  type: RandomForest
+  n_estimators: 240
+  max_depth: 10
+  min_samples_leaf: 13
+  max_features: sqrt
+  random_state: 42
+
+train:
+  cv_folds: 5
+  bootstrap_iters: 1000      # для доверительных интервалов метрик на тесте
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: churn-dvc-pipeline
+  registered_model: churn-model
+
+monitoring:          # условия алертов и переобучения (см. README, раздел 7-8)
+  psi_warning: 0.1
+  psi_alert: 0.2
+  key_features: [Contract, tenure, MonthlyCharges, InternetService, PaymentMethod]
+  min_drifted_features: 3        # дрейф >= 3 признаков с PSI > psi_alert  -> переобучение
+  pred_rate_delta: 0.10          # доля прогнозов "уйдёт" отклонилась > 10 п.п. от эталона
+  min_window: 300                # минимальное окно запросов для расчёта дрейфа
+  min_feedback: 200              # минимум размеченных примеров для оценки качества
+  f1_min: 0.58                   # F1 на обратной связи ниже порога -> переобучение
+  latency_p95_ms: 300            # SLO сервиса (алерт, не переобучение)
+  error_rate_max: 0.01
+  max_model_age_days: 90         # плановое переобучение раз в квартал
+
+promotion:           # когда новая модель (challenger) заменяет текущую (champion)
+  min_f1_gain: 0.0               # F1 не хуже текущей
+  max_auc_drop: 0.01             # ROC-AUC не просела больше чем на 0.01

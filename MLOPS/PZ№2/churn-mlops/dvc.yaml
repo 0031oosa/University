@@ -1,0 +1,72 @@
+stages:
+  prepare:
+    cmd: python -m churn.prepare
+    deps:
+      - src/churn/prepare.py
+      - src/churn/features.py
+      - data/raw/telco_churn.csv
+      - data/feedback/feedback.csv
+    params:
+      - data
+      - features
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+    metrics:
+      - reports/data_stats.json:
+          cache: false
+
+  train:
+    cmd: python -m churn.train
+    deps:
+      - src/churn/train.py
+      - src/churn/features.py
+      - src/churn/metrics.py
+      - src/churn/drift.py
+      - data/processed/train.csv
+    params:
+      - data.random_state
+      - features
+      - resampling
+      - model
+      - train.cv_folds
+    outs:
+      - models/model.joblib
+      - models/reference_profile.json
+      - models/model_meta.json:
+          cache: false
+    metrics:
+      - reports/cv_metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m churn.evaluate
+    deps:
+      - src/churn/evaluate.py
+      - models/model.joblib
+      - models/model_meta.json
+      - data/processed/test.csv
+      - references/hw1/model_card.json
+    params:
+      - train.bootstrap_iters
+    metrics:
+      - reports/metrics.json:
+          cache: false
+      - reports/hw1_comparison.json:
+          cache: false
+    plots:
+      - reports/plots/roc.csv:
+          x: fpr
+          y: tpr
+          cache: false
+      - reports/plots/pr.csv:
+          x: recall
+          y: precision
+          cache: false
+      - reports/plots/confusion.csv:
+          template: confusion
+          x: actual
+          y: predicted
+          cache: false
+      - reports/figures/test_evaluation.png:
+          cache: false

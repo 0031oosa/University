@@ -1,0 +1,10 @@
+{
+  "raw_rows": 7043,
+  "raw_md5": "3b0bfab28a8101b4e4fdd08025a5c235",
+  "duplicates_removed": 22,
+  "feedback_rows": 702,
+  "train_rows": 6318,
+  "test_rows": 703,
+  "train_churn_rate": 0.2656,
+  "test_churn_rate": 0.2546
+}

@@ -1,0 +1,17 @@
+# обучение и пайплайн
+pandas>=3.0,<3.2
+numpy>=2.2,<2.6          # 2.5.x требует Python 3.12+, на 3.11 встанет 2.3.x
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+joblib==1.6.0
+pyyaml>=6.0
+matplotlib>=3.9
+dvc==3.67.1
+mlflow==3.18.2
+# сервис
+fastapi==0.168.3
+uvicorn>=0.30
+prometheus-client>=0.20
+# тесты
+pytest>=8
+httpx>=0.27
