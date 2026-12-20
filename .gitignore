@@ -19,6 +19,9 @@ __pycache__/
 # Node.js
 node_modules/
 
+# Zip files
+*.zip
+
 # IDE / OS
 .vscode/
 .idea/
@@ -34,3 +37,5 @@ Thumbs.db
 # КНИР
 .КНИР
 .ПРАКТИКА
+.env
+*.zip
