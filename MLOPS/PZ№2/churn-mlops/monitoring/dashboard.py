@@ -117,7 +117,7 @@ def main():
     ax.barh(y - 0.2, [p2["psi"][f] for f in feats], height=0.38, color=ORANGE, label="фаза 2 (дрейф)")
     ax.axvline(0.1, color=WARN, lw=1, ls=":")
     ax.axvline(0.2, color=CRIT, lw=1, ls=":")
-    ax.text(0.2, len(feats) - 0.4, " 0.2 — алерт", color=CRIT, fontsize=8)
+    ax.text(0.2, len(feats) - 0.4, " порог алерта 0.2", color=CRIT, fontsize=8)
     ax.set_yticks(y, feats)
     ax.set(title="PSI признаков относительно обучающей выборки (топ-10)", xlabel="PSI")
     ax.grid(axis="y", visible=False)
@@ -132,10 +132,10 @@ def main():
         ax.hist(b, bins=bins, color=ORANGE, alpha=0.55, density=True, label=f"фаза 2, среднее {b.mean():.2f}")
         ax.axvline(p1.get("threshold", pred["threshold"].iloc[0]) if "threshold" in p1 else pred["threshold"].iloc[0],
                    color=INK2, ls="--", lw=1)
-    ax.set(title="Распределение вероятности оттока (порог — пунктир)", xlabel="вероятность", ylabel="плотность")
+    ax.set(title="Распределение вероятности оттока (пунктир: порог)", xlabel="вероятность", ylabel="плотность")
     ax.legend(loc="upper center", frameon=False)
 
-    status = (f"Фаза 1: {p1['status'].upper()}  |  Фаза 2: {p2['status'].upper()} — "
+    status = (f"Фаза 1: {p1['status'].upper()}  |  Фаза 2: {p2['status'].upper()}. "
               + "; ".join(p2["reasons"]))
     fig.text(0.5, 0.005, status, ha="center", fontsize=8.5, color=CRIT if p2["status"] == "retrain" else INK2,
              wrap=True)
